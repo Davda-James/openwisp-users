@@ -1,0 +1,40 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block user-tools %}
+  <div class="account">
+    <div title="account" id="account-btn" role="button" tabindex="0" aria-label="account button"
+    aria-expanded="false" aria-controls="account-dropdown" class="account-button toggle-btn tooltip-sm">
+      <span class="user"></span>
+      <strong>{% firstof user.get_short_name user.get_username %}</strong>
+    </div>
+    <ul id="account-dropdown" role="list" aria-labelledby="account-btn" class="account-menu hide">
+      <li class="account-menu-username">
+        <span class="user"></span>
+        <strong>{% firstof user.get_short_name user.get_username %}</strong>
+      </li>
+      {% if user.has_usable_password %}
+      <li>
+        <a class="dropdown-clickable" tabindex="-1" href="{% url 'admin:password_change' %}">
+          <span class="password"></span>
+          {% trans 'Change password' %}
+        </a>
+      </li>
+      {% endif %}
+      {% url 'admin:auth_token' as auth_token_url %}
+      {% if auth_token_url %}
+      <li>
+        <a class="dropdown-clickable" tabindex="-1" href="{{ auth_token_url }}">
+          {% trans 'API auth token' %}
+        </a>
+      </li>
+      {% endif %}
+      <li>
+        <form tabindex="-1" id="logout-form" method="post" action="{% url 'admin:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="dropdown-clickable"><span class="logout"></span>{% translate 'Log out' %}</button>
+        </form>
+      </li>
+    </ul>
+  </div>
+{% endblock %}

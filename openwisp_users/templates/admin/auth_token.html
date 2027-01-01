@@ -1,0 +1,24 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script>
+    window.copyableFields = ["api_auth_token"];
+  </script>
+  <script src="{% static 'admin/js/jquery.init.js' %}"></script>
+  <script src="{% static 'openwisp-utils/js/copyable.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+  <div id="content-main">
+    <fieldset class="module aligned">
+      <div class="form-row field-api_auth_token">
+        <div>
+          <label for="id_api_auth_token">{% translate 'API auth token' %}:</label>
+          <div class="readonly">{{ auth_token }}</div>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+{% endblock %}

@@ -41,6 +41,10 @@ makes it even easier to find out the details of each endpoint.
 Obtain Authentication Token
 ---------------------------
 
+When using the Django admin, staff users can open the account menu in the
+upper-right corner and select **API auth token**. The token is created
+automatically if necessary and shown in a copyable text field.
+
 .. code-block:: text
 
     /api/v1/users/token/
